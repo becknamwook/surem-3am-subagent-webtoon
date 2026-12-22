@@ -187,9 +187,18 @@ h1 em,h2 em{font-style:normal;color:var(--gold-hi)}
 .tl-job{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:6px;
   background:linear-gradient(90deg,#28406f,#3a5fa0);color:#fff;font-size:11.5px;font-weight:900;
   display:flex;align-items:center;justify-content:center;letter-spacing:-.01em;white-space:nowrap}
-.tl-use{position:absolute;left:0;top:0;bottom:0;width:7%;border-radius:6px;
-  background:linear-gradient(90deg,#f5a13c,#ffd479)}
-.tl-flat{position:absolute;left:7%;right:0;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,#c89b3a 0 4px,transparent 4px 8px)}
+.tl-row--cups{align-items:center;margin-top:10px}
+.tl-cups{flex:1 1 auto;display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;align-items:end;gap:4px}
+.tl-cc{display:flex;flex-direction:column;align-items:center;gap:5px}
+.tl-cup{position:relative;width:44px;height:44px;border-radius:8px;border:1.5px solid #c89b3a;
+  background:#fffaf0;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.tl-cup i{position:absolute;left:0;right:0;bottom:0;min-height:3px;
+  background:linear-gradient(180deg,#ffd479,#f5a13c);border-top:2px solid #fff0cf}
+.tl-cup b{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:11px;font-weight:900;color:#8a5a14;line-height:1}
+.tl-cup.z{border-color:#c06a6a;background:#fff6f4}
+.tl-cup.z b{top:50%;transform:translateY(-50%);color:#b04a4a}
+.tl-ct{font-size:10px;font-weight:800;color:#7a8aa0;font-variant-numeric:tabular-nums;line-height:1}
+.tl-ct.on{color:#b0611a;font-weight:900}
 .tl-mark{position:absolute;left:33.33%;top:0;bottom:0;width:0;border-left:1.5px dashed rgba(255,255,255,.85);z-index:2}
 .tl-note{margin-top:7px;display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;color:#6a7890}
 .tl-note b{color:#b0611a;font-weight:900}
@@ -441,10 +450,8 @@ h1 em,h2 em{font-style:normal;color:var(--gold-hi)}
       <div class="ri"><span>하루 종일 썼어도</span><b>80%</b><i><em style="width:80%"></em></i></div>
       <div class="ra">→</div>
       <div class="ri z"><span>4시 정각</span><b>0%</b><i><em style="width:0%"></em></i></div>
-      <div class="ra">→</div>
-      <div class="ri full"><span>다시</span><b>100%</b><i><em style="width:100%"></em></i></div>
     </div>
-    <p class="narr">하루 종일 피클 사용량을 <b>80%·90%</b> 썼어도, <b>새벽 4시 정각</b>에 사용량은 0%로 리셋된다. 다시 <b>100%</b>를 쓸 수 있는 상태가 된다.</p>
+    <p class="narr">하루 종일 피클 사용량을 <b>80%·90%</b> 썼어도, <b>새벽 4시 정각</b>에 사용량은 0%로 리셋된다. 다시 <b>100%</b>까지 충분히 쓸 수 있는 상태가 된다.</p>
     <div class="next"><a href="#cut7">다음 컷 ↓</a></div>
   </div>
 </section>
@@ -466,14 +473,18 @@ h1 em,h2 em{font-style:normal;color:var(--gold-hi)}
         <span class="tl-k">작업</span>
         <div class="tl-track"><div class="tl-job">새벽 3시 시작 · 3시간 작업 · 6시 종료</div><div class="tl-mark"></div></div>
       </div>
-      <div class="tl-row">
+      <div class="tl-row tl-row--cups">
         <span class="tl-k">사용량</span>
-        <div class="tl-track"><div class="tl-use"></div><div class="tl-flat"></div><div class="tl-mark"></div></div>
+        <div class="tl-cups">
+          <div class="tl-cc"><div class="tl-cup"><i style="height:80%"></i><b>80%</b></div><span class="tl-ct">03:00</span></div>
+          <div class="tl-cc"><div class="tl-cup z"><i style="height:0%;min-height:0"></i><b>0%</b></div><span class="tl-ct on">04:00 리셋</span></div>
+          <div class="tl-cc"><div class="tl-cup"><i style="height:1%"></i><b>1%</b></div><span class="tl-ct">05:00</span></div>
+          <div class="tl-cc"><div class="tl-cup"><i style="height:1%"></i><b>1%</b></div><span class="tl-ct">06:00</span></div>
+        </div>
       </div>
-      <div class="tl-axis"><span>03:00</span><span><b>04:00 리셋</b></span><span>05:00</span><span>06:00</span></div>
-      <div class="tl-note"><span>3시에 쓴 사용량 그대로</span><b>추가 사용량 거의 없음</b></div>
+      <div class="tl-note"><span>4시에 0%로 리셋, 5·6시는 1%</span><b>추가 사용량 거의 없음</b></div>
     </div>
-    <p class="narr">새벽 3시에 스타트해서 6시에 끝나는 3시간짜리 작업을 시켜도, 서브에이전트가 계속 돌고 있는 동안에는 <b>추가 사용량이 거의 늘지 않는다</b>.</p>
+    <p class="narr">새벽 3시에 스타트해서 6시에 끝나는 3시간짜리 <b>배치 작업</b>을 시켜도, 새벽 3시에 돌기 시작한 <b>서브에이전트 4명</b>이 계속 일을 하는 동안에는 <b>추가 사용량이 거의 늘지 않는다</b>.</p>
     <div class="next"><a href="#cut8">다음 컷 ↓</a></div>
   </div>
 </section>
